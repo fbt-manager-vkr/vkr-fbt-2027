@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выпускной год 2027 — Факультет биотехнологий ИТМО</title>
+<meta name="description" content="Тема и формат ВКР, календарь аудитов, полезные ссылки и ответы на вопросы студентов выпускного года ФБТ ИТМО.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1430'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%237b3ff2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#1b1430;
+  --ink-soft:#5a5470;
+  --muted:#cdcdcd;
+  --line:#e6e2f0;
+  --purple:#7b3ff2;
+  --purple-deep:#5b21c8;
+  --purple-tint:#f4effe;
+  --purple-ghost:#efe9fb;
+  --ok:#0e7a4f;
+  --radius:14px;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'Manrope',-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{font:16px/1.65 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100dvh}
+a{color:var(--purple-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font:600 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:44px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--purple);flex:none}
+.nav{display:flex;gap:6px;flex-wrap:nowrap;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:10px 15px;min-height:44px;display:inline-flex;align-items:center;background:#fff;transition:background .18s ease,color .18s ease;flex:none;cursor:pointer}
+.nav a:hover{background:var(--purple-ghost);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+.deadline-chip{font:500 13px/1.55 var(--mono);color:var(--ink);display:block}
+.deadline-chip b{color:var(--purple-deep);font-weight:600}
+@media(max-width:840px){.topbar-in{flex-wrap:wrap;gap:4px 12px}.nav{margin-left:0;width:100%;padding-bottom:4px}.brand{width:100%}}
+@media(max-width:640px){.topbar-in{padding:8px 16px}.nav a{padding:10px 13px}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+section{padding:56px 0 8px}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+h2{font:800 30px/1.15 var(--sans);letter-spacing:-.01em;margin-bottom:8px}
+.lede{color:var(--ink-soft);max-width:70ch;margin-bottom:28px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:56px;align-items:end}
+.hero h1{font:800 clamp(36px,6vw,64px)/1.02 var(--sans);letter-spacing:-.035em;margin:14px 0 20px;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--purple)}
+.next-card{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 20px}
+.next-label{font:600 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--purple);display:block;margin-bottom:14px}
+.next-card .deadline-chip{font:700 20px/1.4 var(--sans);letter-spacing:-.015em}
+.next-card .deadline-chip b{display:block;color:var(--ink)}
+.next-card .deadline-chip b::after{content:"";display:block;width:36px;height:3px;background:var(--purple);margin:14px 0 4px}
+.hero-calendar-link{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding-top:44px}.hero h1{max-width:15ch}}
+
+/* ---------- start, formats and rhythm ---------- */
+.start-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.definition{font-size:18px;line-height:1.65;max-width:66ch;padding:20px 0 24px;border-top:2px solid var(--ink)}
+.definition b{color:var(--purple-deep)}
+.format-stack{border-top:2px solid var(--ink)}
+.format-item{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;gap:12px}
+.format-item .mark{font:600 12px/1.6 var(--mono);color:var(--purple)}
+.format-item h3{font-size:18px;line-height:1.3;margin-bottom:6px}
+.format-item p{font-size:14px;color:var(--ink-soft)}
+.format-note{margin-top:24px;padding:18px 20px;background:var(--purple-tint);border:1px solid var(--purple-ghost);border-radius:var(--radius);font-size:14.5px}
+.format-note b{display:block;margin-bottom:5px}
+@media(max-width:800px){.start-layout{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- calendar filters ---------- */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.filter-btn{font:500 12px/1 var(--mono);border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink-soft);padding:10px 14px;min-height:44px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.filter-btn:hover{background:var(--purple-ghost);color:var(--ink)}
+.filter-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.t-item[hidden]{display:none}
+
+/* ---------- calendar timeline ---------- */
+.timeline{position:relative;margin-top:8px}
+.timeline::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:2px;background:var(--purple-ghost)}
+.t-item{position:relative;display:grid;grid-template-columns:96px 44px 1fr;gap:0 0;padding:14px 0;border-bottom:1px dashed var(--line)}
+.t-item:last-child{border-bottom:0}
+.t-date{font:600 12px/1.4 var(--mono);color:var(--ink);text-transform:uppercase;padding-top:3px}
+.t-node{position:relative;display:flex;justify-content:center}
+.t-node i{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--purple);margin-top:4px;flex:none;z-index:1}
+.t-item.past{opacity:1}
+.t-item.past .t-body h3{color:var(--ink-soft)}
+.t-item.past .t-node i{background:var(--muted);border-color:var(--muted)}
+.t-item.now .t-node i{background:var(--purple);box-shadow:0 0 0 5px var(--purple-tint)}
+.t-item.now .t-date{color:var(--purple-deep)}
+.t-body h3{font:700 16px/1.35 var(--sans)}
+.t-body p{font-size:14px;color:var(--ink-soft);margin-top:3px;max-width:64ch}
+.t-tag{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 10px;margin-top:8px;background:var(--purple-tint);color:var(--purple-deep)}
+.t-item.now .t-tag{background:var(--purple);color:#fff}
+.t-item.past .t-tag{background:#f1f1f4;color:var(--ink-soft)}
+@media(max-width:560px){
+  .timeline::before{left:12px}
+  .t-item{grid-template-columns:24px 1fr;grid-template-rows:auto auto}
+  .t-node{grid-row:1/3;justify-content:flex-start;padding-left:6px}
+  .t-date{grid-column:2;padding-left:12px}
+  .t-body{grid-column:2;padding-left:12px}
+}
+
+/* ---------- control (tabs) ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tab-btn{font:600 13px/1 var(--mono);border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.tab-btn:hover{background:var(--purple-ghost)}
+.tab-btn[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadein .22s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.audit>div{background:#fff;padding:20px 22px}
+.audit h4{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:12px}
+.audit ul{list-style:none}
+.audit li{font-size:14.5px;color:var(--ink);padding:7px 0 7px 20px;position:relative;border-bottom:1px dashed var(--line)}
+.audit li:last-child{border-bottom:0}
+.audit li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--purple-tint);border:1.5px solid var(--purple)}
+.audit li b{font-weight:700}
+@media(max-width:720px){.audit{grid-template-columns:1fr}}
+.grade-strip{margin-top:20px;border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden}
+.grade-strip .row{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--line)}
+.grade-strip .row:last-child{border-bottom:0}
+.grade-strip .row>div{padding:14px 18px}
+.grade-strip .k{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--ink);display:flex;align-items:center}
+.grade-strip .v{font-size:14px}
+.grade-strip .v b{color:var(--purple-deep)}
+@media(max-width:640px){.grade-strip .row{grid-template-columns:1fr}.grade-strip .k{padding:10px 18px 4px;background:#fff;color:var(--purple-deep)}}
+
+.audit-prep{margin-top:28px}
+.audit-prep h3{font-size:21px;margin-bottom:12px}
+.audit-prep-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.prep-item{padding:18px 16px 18px 0;border-right:1px solid var(--line)}
+.prep-item+.prep-item{padding-left:16px}
+.prep-item:last-child{border-right:0;padding-right:0}
+.prep-item .n{font:600 11px/1 var(--mono);color:var(--purple);display:block;margin-bottom:10px}
+.prep-item h4{font:700 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:6px}
+.prep-item p{font-size:13px;line-height:1.55;color:var(--ink-soft)}
+.grade-help{margin-top:14px;font-size:13.5px;color:var(--ink-soft);max-width:74ch}
+.grade-help a{font-weight:600}
+.grade-details{margin-top:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.grade-details summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font:600 14px/1.4 var(--sans);color:var(--purple-deep)}
+.grade-details-body{padding:0 0 18px;max-width:76ch;color:var(--ink-soft);font-size:14px}
+.grade-details-body p+p{margin-top:10px}
+.grade-details-body b{color:var(--ink)}
+@media(max-width:960px){.audit-prep-grid{grid-template-columns:repeat(2,1fr)}.prep-item{border-bottom:1px solid var(--line)}.prep-item:last-child{border-bottom:0}}
+@media(max-width:520px){.audit-prep-grid{grid-template-columns:1fr}.prep-item,.prep-item+.prep-item{padding:16px 0;border-right:0}}
+
+/* ---------- links grid ---------- */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.link-cell{border:1px solid var(--ink);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:background .18s ease;min-height:96px}
+.link-cell:hover{background:var(--purple-tint);text-decoration:none}
+.link-cell .t{font:700 15px/1.3 var(--sans);color:var(--ink)}
+.link-cell .d{font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.link-cell .u{font:500 11px/1 var(--mono);color:var(--purple-deep);margin-top:auto;word-break:break-all}
+@media(max-width:820px){.links{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.links{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:18px 4px;font:700 16.5px/1.4 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .num{font:500 12px/1 var(--mono);color:var(--purple);flex:none;padding-top:3px}
+.faq summary .plus{margin-left:auto;flex:none;width:22px;height:22px;position:relative}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;background:var(--purple);left:50%;top:50%;transition:transform .2s ease}
+.faq summary .plus::before{width:14px;height:2px;transform:translate(-50%,-50%)}
+.faq summary .plus::after{width:2px;height:14px;transform:translate(-50%,-50%)}
+.faq details[open] .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq details[open] summary{color:var(--purple-deep)}
+.faq .answer{padding:0 4px 20px 34px;color:var(--ink-soft);font-size:15px;max-width:78ch}
+.faq .answer a{font-weight:600}
+.faq .answer p+p{margin-top:8px}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="brand"><span class="dot"></span>ВКР-2027 · ФБТ ИТМО</span>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#start">Тема и формат</a>
+      <a href="#calendar">Календарь</a>
+      <a href="#control">Аудиты</a>
+      <a href="#grading">Оценки</a>
+      <a href="#links">Ссылки</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">Выпускной год · Факультет биотехнологий</p>
+      <h1>ВКР‑2027.</h1>
+    </div>
+    <aside class="next-card" aria-label="Ближайший этап">
+      <span class="next-label">Сейчас в выпускном году</span>
+      <span class="deadline-chip" id="deadlineChip">Определяем ближайший этап…</span>
+      <a class="hero-calendar-link" href="#calendar">Вся дорожная карта ↓</a>
+    </aside>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= START ================= -->
+<section id="start" aria-labelledby="start-h">
+  <p class="kicker">01 · Основа</p>
+  <h2 id="start-h">Тема и формат</h2>
+  <p class="lede">Это определяет структуру текста, сроки заявок, подтверждающие документы и критерии оценивания.</p>
+  <div class="start-layout">
+    <div>
+      <p class="definition"><b>ВКР</b> — самостоятельная итоговая работа, которая показывает готовность решать профессиональные задачи. Она включает текст, при необходимости — графические материалы, и публично защищается перед ГЭК.</p>
+    </div>
+    <div>
+      <div class="format-stack">
+        <article class="format-item"><span class="mark">А</span><div><h3>Индустриальный проект</h3><p>Классическая ВКР: прикладное решение реальной задачи на базе ИТМО и/или у компании-партнёра.</p></div></article>
+        <article class="format-item"><span class="mark">Б</span><div><h3>Научная статья</h3><p>Исследование с вашим ключевым вкладом и публикацией в журнале из «Белого списка» или индексируемом в WoS / Scopus.</p></div></article>
+        <article class="format-item"><span class="mark">В</span><div><h3>Бизнес-проект</h3><p>Технологический или продуктовый результат с вашим вкладом по профилю обучения.</p></div></article>
+      </div>
+      <p class="format-note"><b>Если специальный формат не одобрили</b>Не останавливайте исследование: продолжайте работу как индустриальный проект в ИТМО, проходите обычные аудиты и готовьте стандартную пояснительную записку. Переход и корректировку темы согласуйте по почте с руководителем ОП, менеджером выпускного года и секретарём ГЭК.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALENDAR ================= -->
+<section id="calendar" aria-labelledby="calendar-h">
+  <p class="kicker">02 · Календарь</p>
+  <h2 id="calendar-h">Дорожная карта работы над ВКР</h2>
+  <p class="lede">Дата выступления — в <a href="https://docs.google.com/spreadsheets/d/1teoyHYl66WQQ0qL4cAflgvXdtdefG71vPnGYf3q6iSk/edit?gid=0#gid=0" target="_blank" rel="noopener">расписании проектных семинаров</a>.</p>
+  <div class="filters" role="group" aria-label="Фильтр событий календаря">
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Все события</button>
+    <button class="filter-btn" type="button" data-filter="Аудит" aria-pressed="false">Аудиты</button>
+    <button class="filter-btn" type="button" data-filter="Дедлайн" aria-pressed="false">Дедлайны</button>
+    <button class="filter-btn" type="button" data-filter="Организация" aria-pressed="false">Организация</button>
+    <button class="filter-btn" type="button" data-filter="Формат" aria-pressed="false">Форматы ВКР</button>
+    <button class="filter-btn" type="button" data-filter="ГИА" aria-pressed="false">Защита</button>
+  </div>
+  <div class="timeline" id="timeline" aria-live="polite"></div>
+</section>
+
+<!-- ================= CONTROL ================= -->
+<section id="control" aria-labelledby="control-h">
+  <p class="kicker">03 · Текущий контроль</p>
+  <h2 id="control-h">Аудиты</h2>
+  <p class="lede">Проектный семинар проходит онлайн перед комиссией. Дата выступления — в <a href="https://docs.google.com/spreadsheets/d/1teoyHYl66WQQ0qL4cAflgvXdtdefG71vPnGYf3q6iSk/edit?gid=0#gid=0" target="_blank" rel="noopener">расписании</a>. Подробное описание — в <a href="https://drive.google.com/file/d/1Rc-fGw5vG7Gb8bh-zcMV0NwMPIGhfRMo/view?usp=drive_link" target="_blank" rel="noopener">дорожной карте аудитов</a>.</p>
+
+  <div class="tabs" role="tablist" aria-label="Аудиты">
+    <button class="tab-btn" type="button" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">Аудит №1 · 7–18 дек</button>
+    <button class="tab-btn" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">Аудит №2 · 25 фев–9 мар</button>
+    <button class="tab-btn" type="button" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3">Аудит №3 · 20–30 апр</button>
+  </div>
+
+  <div class="tab-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="audit">
+      <div>
+        <h4>Проектный семинар — онлайн</h4>
+        <ul>
+          <li><b>Актуальность</b> темы исследования</li>
+          <li><b>Цель</b> и <b>задачи</b> исследования</li>
+          <li><b>Литературный обзор</b> с выводами</li>
+          <li><b>План</b> и <b>методы</b> исследования</li>
+          <li>Формат: выступление с презентацией, дистанционно в itmo.ktalk.ru</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Проектная работа №1</h4>
+        <ul>
+          <li>Титульный лист, введение</li>
+          <li>Глава 1 «Литературный обзор»</li>
+          <li>Глава 2 «Материалы и методы»</li>
+          <li>Срок сдачи руководителю: <b>до 17 декабря</b></li>
+          <li><b>Сдайте текст ВКР руководителю</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="audit" style="margin-top:1px">
+      <div>
+        <h4>Критерии оценки семинара</h4>
+        <ul>
+          <li><b>К1</b> — постановка цели проекта</li>
+          <li><b>К2</b> — формулировка задач, приводящих к цели</li>
+          <li><b>К3</b> — понимание актуальности</li>
+          <li><b>К4</b> — качество и логика плана исследования</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Критерии, продолжение</h4>
+        <ul>
+          <li><b>К5</b> — корректность выбора методов</li>
+          <li><b>К6</b> — качество доклада и презентации</li>
+          <li><b>К7</b> — качество ответов на вопросы</li>
+          <li><b>К8</b> — по типу ВКР: практикоориентированность (инд. проект в ИТМО) · статья принята к рецензированию (научная статья) · гранты и конкурсы (бизнес-проект)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+    <div class="audit">
+      <div>
+        <h4>Проектный семинар — онлайн</h4>
+        <ul>
+          <li>Материалы аудита №1 с учётом правок</li>
+          <li><b>Промежуточные результаты</b> исследования</li>
+          <li>Формат: выступление с презентацией, дистанционно в itmo.ktalk.ru</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Проектная работа №2</h4>
+        <ul>
+          <li>Текст аудита №1 с исправлениями</li>
+          <li>Глава 3 «Результаты исследования и их обсуждение»</li>
+          <li>Срок сдачи руководителю: <b>до 9 марта</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="audit" style="margin-top:1px">
+      <div>
+        <h4>Критерии оценки семинара</h4>
+        <ul>
+          <li><b>К1</b> — качество и логика представленных результатов</li>
+          <li><b>К2</b> — качество доклада и презентации</li>
+          <li><b>К3</b> — качество ответов на вопросы</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Критерии, продолжение</h4>
+        <ul>
+          <li><b>К4</b> — устранение недостатков прошлого аудита</li>
+          <li><b>К5 — индустриальный проект в ИТМО:</b> апробация работы на <b>всероссийской или международной конференции</b> и/или статья, принятая к рецензированию в издании не ниже уровня ВАК.</li>
+          <li><b>Оценка по К5:</b> наличие апробации или принятой к рецензированию статьи — <b>«отлично»</b>; заявка — <b>«удовлетворительно»</b>.</li>
+          <li><b>К5 — научная статья:</b> статья принята к публикации в издании из «Белого списка», WoS или Scopus. Наличие — «отлично»; отсутствие — «неудовлетворительно» за весь аудит и корректировка типа ВКР.</li>
+          <li><b>К5 — бизнес-проект:</b> участие и победы в грантах, конкурсах, премиях и стипендиях для софинансирования проекта.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+    <div class="audit">
+      <div>
+        <h4>Проектный семинар — онлайн</h4>
+        <ul>
+          <li>Материалы аудитов №1 и №2</li>
+          <li><b>Итоговые систематизированные результаты</b> исследования</li>
+          <li>Формат: выступление с презентацией, дистанционно в itmo.ktalk.ru</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Проектная работа — 100% текста</h4>
+        <ul>
+          <li>Полноценный научный труд: обобщённые и систематизированные результаты</li>
+          <li>Логичная, связная структура текста</li>
+          <li>Срок сдачи руководителю: <b>до 20 апреля</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="audit" style="margin-top:1px">
+      <div>
+        <h4>Критерии оценки семинара</h4>
+        <ul>
+          <li><b>К1</b> — качество и логика представленных результатов</li>
+          <li><b>К2</b> — качество доклада и презентации</li>
+          <li><b>К3</b> — качество ответов на вопросы</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Критерии, продолжение</h4>
+        <ul>
+          <li><b>К4</b> — устранение недостатков прошлого аудита</li>
+          <li><b>К5 — индустриальный проект в ИТМО:</b> апробация работы на <b>всероссийской или международной конференции</b> и/или статья, принятая к рецензированию в издании не ниже уровня ВАК. Наличие — <b>«отлично»</b>; отсутствие — <b>«неудовлетворительно»</b>. Одной заявки на этом этапе недостаточно.</li>
+          <li><b>К5 — бизнес-проект:</b> участие и победы в грантах, конкурсах, премиях и стипендиях для софинансирования проекта.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="audit-prep">
+    <h3>Перед каждым аудитом</h3>
+    <div class="audit-prep-grid">
+      <article class="prep-item"><span class="n">01</span><h4>Актуальные файлы</h4><p>Передайте руководителю последнюю версию презентации до семинара и текст — в установленный срок.</p></article>
+      <article class="prep-item"><span class="n">02</span><h4>Шаблон</h4><p>Используйте шаблон презентации из материалов выпускного года.</p></article>
+      <article class="prep-item"><span class="n">03</span><h4>Конфиденциальность</h4><p>Для проекта у партнёра удалите конфиденциальные данные и заранее согласуйте результаты с представителем организации.</p></article>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= GRADING ================= -->
+<section id="grading" aria-labelledby="grading-h">
+  <p class="kicker">04 · Оценивание</p>
+  <h2 id="grading-h">Оценивание</h2>
+  <div class="grade-strip">
+    <div class="row"><div class="k">Каждый семинар</div><div class="v">Итог — <b>среднее арифметическое</b> оценок по всем критериям текущего семинара от всех присутствующих членов комиссии.</div></div>
+    <div class="row"><div class="k">Осень 2026</div><div class="v">Оценка за <b>проектный семинар №1</b> (комиссия) и <b>проектную работу №1</b> (руководитель ВКР).</div></div>
+    <div class="row"><div class="k">Весна 2027</div><div class="v">Проектный семинар — <b>среднее арифметическое</b> оценок за семинары №2 и №3. Проектная работа — <b>среднее арифметическое</b> оценок за тексты №2 и №3.</div></div>
+    <div class="row"><div class="k">Преддипломная практика</div><div class="v">Выступление на <b>предварительной защите</b> + прикрепление текста ВКР в my.itmo.</div></div>
+    <div class="row"><div class="k">ГИА</div><div class="v">Итоговая оценка: <b>качество ВКР + качество защиты</b>. Защита — июнь 2027, очно в Санкт-Петербурге.</div></div>
+  </div>
+  <details class="grade-details">
+    <summary>Как оценивают текст ВКР</summary>
+    <div class="grade-details-body">
+      <p><b>Отлично.</b> Сдано вовремя; есть все разделы и материалы; результаты обработаны корректно; выводы верны и логичны; оформление соответствует требованиям; вы самостоятельно отвечаете на вопросы.</p>
+      <p><b>Хорошо.</b> Те же условия, но допустимы 1–2 небольшие неточности в выводах или наводящие вопросы преподавателя.</p>
+      <p><b>Удовлетворительно.</b> Возможны небольшое опоздание, неточности в материалах и выводах, ответы с наводящими вопросами или подсказками.</p>
+      <p><b>Неудовлетворительно.</b> Не все разделы и материалы; некорректная работа или обработка; неверные или отсутствующие выводы; небрежное оформление; значительные затруднения при ответах.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= LINKS ================= -->
+<section id="links" aria-labelledby="links-h">
+  <p class="kicker">05 · Ресурсы</p>
+  <h2 id="links-h">Основные ссылки</h2>
+  <p class="lede">Официальные документы, расписание, оценки и шаблоны для подготовки ВКР.</p>
+  <div class="links">
+    <a class="link-cell" href="https://my.itmo.ru" target="_blank" rel="noopener">
+      <span class="t">my.itmo</span>
+      <span class="d">Личный кабинет: заявление на тему ВКР, загрузка работы, карточка практики</span>
+      <span class="u">my.itmo.ru</span>
+    </a>
+    <a class="link-cell" href="https://docs.google.com/spreadsheets/d/1teoyHYl66WQQ0qL4cAflgvXdtdefG71vPnGYf3q6iSk/edit?gid=0#gid=0" target="_blank" rel="noopener">
+      <span class="t">Расписание семинаров</span>
+      <span class="d">Дата выступления — в расписании</span>
+      <span class="u">docs.google.com · расписание</span>
+    </a>
+    <a class="link-cell" href="https://docs.google.com/spreadsheets/d/12wTF46WfYz5G8A85l7XUfjQRP-4hjBdKxPIks0vFCus/edit?gid=0#gid=0" target="_blank" rel="noopener">
+      <span class="t">Оценки за аудиты</span>
+      <span class="d">Сводная таблица оценок за проектные семинары и проектные работы</span>
+      <span class="u">docs.google.com · оценки</span>
+    </a>
+    <a class="link-cell" href="https://docs.google.com/spreadsheets/d/13JLC9QSB16sfCiXMrFisJr9cw5xKjb-cboXC56fYqAo/edit?gid=0#gid=0" target="_blank" rel="noopener">
+      <span class="t">Записи проектных семинаров</span>
+      <span class="d">Записи выступлений и их расшифровки</span>
+      <span class="u">docs.google.com · записи и расшифровки</span>
+    </a>
+    <a class="link-cell" href="https://drive.google.com/file/d/1Rc-fGw5vG7Gb8bh-zcMV0NwMPIGhfRMo/view?usp=drive_link" target="_blank" rel="noopener">
+      <span class="t">Дорожная карта аудитов</span>
+      <span class="d">Подробные этапы, содержание проектных работ и критерии оценивания</span>
+      <span class="u">drive.google.com · дорожная карта</span>
+    </a>
+    <a class="link-cell" href="https://docs.google.com/presentation/d/1_7Ol1VUSkpNkruKnlimw6BKwXRLv1-_6/edit?usp=drive_link&amp;ouid=114863360632996859333&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">
+      <span class="t">Шаблон презентации для проектных семинаров и защиты</span>
+      <span class="d">Шаблон для выступлений на аудитах и защите ВКР</span>
+      <span class="u">docs.google.com · шаблон презентации</span>
+    </a>
+    <a class="link-cell" href="https://student.itmo.ru/ru/education/studying/final_examination" target="_blank" rel="noopener">
+      <span class="t">Материалы по ВКР</span>
+      <span class="d">Официальная страница для выпускников: методички и требования</span>
+      <span class="u">student.itmo.ru · final_examination</span>
+    </a>
+    <a class="link-cell" href="https://edu.itmo.ru/files/940" target="_blank" rel="noopener">
+      <span class="t">Положение о ВКР</span>
+      <span class="d">Нормативный документ ИТМО о порядке подготовки и защиты</span>
+      <span class="u">edu.itmo.ru/files/940</span>
+    </a>
+    <a class="link-cell" href="https://edu.itmo.ru/files/945" target="_blank" rel="noopener">
+      <span class="t">Требования к ВКР</span>
+      <span class="d">Требования к структуре, содержанию и оформлению работы</span>
+      <span class="u">edu.itmo.ru/files/945</span>
+    </a>
+    <a class="link-cell" href="https://edu.itmo.ru/files/944" target="_blank" rel="noopener">
+      <span class="t">ВКР как научная статья</span>
+      <span class="d">Регламент сопровождения и защиты ВКР в форме научной статьи</span>
+      <span class="u">edu.itmo.ru/files/944</span>
+    </a>
+    <a class="link-cell" href="https://student.itmo.ru/ru/education/studying/final_examination/business_project" target="_blank" rel="noopener">
+      <span class="t">Бизнес-проект</span>
+      <span class="d">Официальная страница о ВКР в формате бизнес-проекта</span>
+      <span class="u">student.itmo.ru · business_project</span>
+    </a>
+    <a class="link-cell" href="https://journalrank.rcsi.science/ru/record-sources/" target="_blank" rel="noopener">
+      <span class="t">Белый список</span>
+      <span class="d">Рейтингование научных журналов — источники для научной статьи</span>
+      <span class="u">journalrank.rcsi.science</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" aria-labelledby="faq-h">
+  <p class="kicker">06 · FAQ</p>
+  <h2 id="faq-h">Частые вопросы</h2>
+  <div class="faq" id="faqList"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- calendar data ---------- */
+  var EVENTS = [
+    {start:"2026-12-07", end:"2026-12-18", title:"Аудит №1 — проектный семинар", text:"Дистанционно в itmo.ktalk.ru. Выступление с презентацией: актуальность, цель и задачи, литературный обзор, план и методы.", tag:"Аудит"},
+    {start:"2026-12-15", end:null, title:"Заявка на ВКР в формате Научной статьи", text:"Статья должна быть принята к рецензированию.", tag:"Научная статья", group:"Формат"},
+    {start:"2026-12-17", end:null, title:"Проектная работа №1", text:"Титульный лист, введение, глава 1 «Литературный обзор»: цель и задачи, актуальность, анализ литературы и выводы; глава 2 «Материалы и методы исследований»: план, этапы, материалы и методы.", tag:"Дедлайн"},
+    {start:"2027-01-31", end:null, title:"Заявление на тематику ВКР", text:"Подать заявление через my.itmo.", tag:"Организация"},
+    {start:"2027-02-15", end:null, title:"Корректировка темы или типа ВКР", text:"При объективных причинах до 15 февраля можно скорректировать тип и тему через секретаря ГЭК. На аудите №2 оценят уже по критериям нового типа.", tag:"Организация"},
+    {start:"2027-02-25", end:"2027-03-09", title:"Аудит №2 — проектный семинар", text:"Дистанционно в itmo.ktalk.ru. Материалы аудита №1 + промежуточные результаты исследования.", tag:"Аудит"},
+    {start:"2027-03-09", end:null, title:"Проектная работа №2", text:"Отправить руководителю текст аудита №1 с правками + главу 3 «Результаты исследования и их обсуждение».", tag:"Дедлайн"},
+    {start:"2027-03-31", end:null, title:"Учёный совет (научная статья)", text:"Решение о возможности защиты ВКР в форме научной статьи: текст статьи и acceptance letter.", tag:"Научная статья", group:"Формат"},
+    {start:"2027-04-20", end:"2027-04-30", title:"Аудит №3 — проектный семинар", text:"Дистанционно в itmo.ktalk.ru. Материалы аудитов №1–2 + итоговые систематизированные результаты.", tag:"Аудит"},
+    {start:"2027-04-20", end:null, title:"Проектная работа №3 — 100% текста", text:"Сдать руководителю полный текст ВКР — полноценный научный труд с обобщёнными результатами.", tag:"Дедлайн"},
+    {start:"2027-05-01", end:"2027-05-10", title:"Загрузка ВКР в my.itmo", text:"Начало мая: загрузка файла ВКР, проверка на антиплагиат и нормоконтроль.", tag:"ГИА"},
+    {start:"2027-05-11", end:"2027-05-31", title:"Доработка и предварительная защита", text:"При необходимости — доработка текста. Предзащита: за неё ставится оценка за преддипломную практику.", tag:"ГИА"}
+  ];
+
+  var MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+
+  function parse(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function fmt(d){ return d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function fmtYear(d){ return fmt(d) + " " + d.getFullYear(); }
+
+  var now = new Date(); now.setHours(0,0,0,0);
+  var t = now.getTime();
+
+  /* ---------- render timeline ---------- */
+  var tl = document.getElementById("timeline");
+  var frag = document.createDocumentFragment();
+  var nearest = null;
+
+  EVENTS.forEach(function(ev){
+    var s = parse(ev.start), e = ev.end ? parse(ev.end) : s;
+    var status = t > e.getTime() ? "past" : (t >= s.getTime() ? "now" : "future");
+    if(status !== "past" && !nearest){ nearest = {ev:ev, s:s, e:e}; }
+
+    var item = document.createElement("article");
+    item.className = "t-item " + status;
+    item.setAttribute("data-category", ev.group || ev.tag);
+
+    var dateTxt = ev.end ? fmt(s) + " – " + fmt(e) : fmtYear(s);
+
+    var d = document.createElement("div"); d.className = "t-date"; d.textContent = dateTxt;
+    var n = document.createElement("div"); n.className = "t-node"; n.innerHTML = "<i></i>";
+    var b = document.createElement("div"); b.className = "t-body";
+    var h = document.createElement("h3"); h.textContent = ev.title;
+    var tag = document.createElement("span"); tag.className = "t-tag"; tag.textContent = ev.tag;
+    b.appendChild(h);
+    if(ev.text){
+      var p = document.createElement("p");
+      p.textContent = ev.text;
+      b.appendChild(p);
+    }
+    b.appendChild(tag);
+    item.appendChild(d); item.appendChild(n); item.appendChild(b);
+    frag.appendChild(item);
+  });
+  tl.appendChild(frag);
+
+  /* ---------- calendar filters ---------- */
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  filterButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var category = btn.getAttribute("data-filter");
+      filterButtons.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      tl.querySelectorAll(".t-item").forEach(function(item){
+        item.hidden = category !== "all" && item.getAttribute("data-category") !== category;
+      });
+    });
+  });
+
+  /* ---------- deadline chip ---------- */
+  var chip = document.getElementById("deadlineChip");
+  if(nearest){
+    var days = Math.round((nearest.s.getTime() - t) / 86400000);
+    var label = days <= 0 ? "идёт сейчас" : days === 1 ? "завтра" : "через " + days + " " + plural(days);
+    chip.innerHTML = "<b>" + nearest.ev.title + "</b>" + label + " · " + (nearest.ev.end ? "до " + fmt(nearest.e) : fmtYear(nearest.s));
+  } else {
+    chip.innerHTML = "<b>Все этапы пройдены</b>Удачи на защите!";
+  }
+  function plural(n){
+    var m10 = n % 10, m100 = n % 100;
+    if(m10 === 1 && m100 !== 11) return "день";
+    if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "дня";
+    return "дней";
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  function activateTab(btn, moveFocus){
+    tabs.forEach(function(b){
+      var selected = b === btn;
+      b.setAttribute("aria-selected", selected ? "true" : "false");
+      b.tabIndex = selected ? 0 : -1;
+    });
+    document.querySelectorAll(".tab-panel").forEach(function(p){
+      var selected = p.id === btn.getAttribute("aria-controls");
+      p.classList.toggle("active", selected);
+      p.hidden = !selected;
+    });
+    if(moveFocus) btn.focus();
+  }
+  tabs.forEach(function(btn, index){
+    btn.addEventListener("click", function(){ activateTab(btn, false); });
+    btn.addEventListener("keydown", function(ev){
+      var next = null;
+      if(ev.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if(ev.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      if(ev.key === "Home") next = 0;
+      if(ev.key === "End") next = tabs.length - 1;
+      if(next !== null){ ev.preventDefault(); activateTab(tabs[next], true); }
+    });
+  });
+  activateTab(document.querySelector('.tab-btn[aria-selected="true"]') || tabs[0], false);
+
+  /* ---------- scrollspy ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  if("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false");
+          });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    sections.forEach(function(s){ if(s) spy.observe(s); });
+  }
+
+  /* ---------- FAQ ---------- */
+  var FAQ = [
+    {q:"Что такое аудит и как он проходит?",
+     a:"<p>Аудит включает <b>проектный семинар</b> и <b>проектную работу</b>. Проектная работа — проверка части текста ВКР руководителем ВКР.</p><p>Проектный семинар проходит <b>онлайн перед комиссией</b>. Дата выступления — в <a href=\"https://docs.google.com/spreadsheets/d/1teoyHYl66WQQ0qL4cAflgvXdtdefG71vPnGYf3q6iSk/edit?gid=0#gid=0\" target=\"_blank\" rel=\"noopener\">расписании</a>.</p>"},
+    {q:"Что должно быть в тексте ВКР на первой проверке?",
+     a:"<p>Титульный лист, введение, глава 1 «Литературный обзор» и глава 2 «Материалы и методы исследований». В первой главе — цель и задачи, актуальность, аналитический обзор литературы и выводы по нему. Во второй — план исследования с этапами, выбранные материалы и методы. Загружать нужно работу на текущем этапе подготовки — не меньше и не больше.</p>"},
+    {q:"Что должно быть в тексте ВКР на второй проверке?",
+     a:"<p>Текст первой проверки с учётом исправлений и глава 3 «Результаты исследования и их обсуждение»: реализация плана исследования, получение и описание промежуточных результатов; при необходимости — корректировка плана по полученным результатам.</p>"},
+    {q:"Как формируется оценка за проектный семинар и проектную работу?",
+     a:"<p>За каждый семинар комиссия выводит <b>среднее арифметическое</b> оценок по всем критериям от всех присутствующих членов комиссии, текст оценивает руководитель ВКР. Осенью учитываются семинар №1 и текст №1. Весной итог за проектный семинар — среднее арифметическое оценок за семинары №2 и №3, а за проектную работу — среднее арифметическое оценок за тексты №2 и №3.</p><p><b>Оценка по преддипломной практике</b> учитывает выступление на предварительной защите и прикрепление текста ВКР в my.itmo.</p>"},
+    {q:"Куда сдавать текст ВКР и нужен ли отчёт по практике?",
+     a:"<p>Каждый текст отправляется руководителю ВКР по электронной почте или в мессенджере. Отчёт по практике нужен каждому — это текст ВКР текущей готовности в формате docx.</p>"},
+    {q:"Обязательно ли выступление на конференции или публикация статьи?",
+     a:"<p>Для <b>индустриального проекта в ИТМО</b> — да: апробация на всероссийской или международной конференции и/или статья, принятая к рецензированию в издании не ниже уровня ВАК. Для проекта по месту работы или с витрины ВКР — нет: валидацию проводят эксперты организации.</p><p>На аудите №2 заявка — «удовлетворительно», наличие апробации или принятой к рецензированию статьи — «отлично». На аудите №3 одной заявки недостаточно: отсутствие результата — «неудовлетворительно».</p>"},
+    {q:"Какие требования к журналу для ВКР «Научная статья» и какие сроки?",
+     a:"<p>Журнал должен входить в перечень ВАК (vak.gisnauka.ru), Белый список (journalrank.rcsi.science) или индексироваться в Scopus / Web of Science.</p><p>Сроки: к <b>15 декабря 2026</b> статья принята к рецензированию, не позднее <b>31 марта 2027</b> — учёный совет, который решает вопрос о защите. В комплекте: текст статьи и acceptance letter, если публикации ещё нет.</p>"},
+    {q:"Можно ли скорректировать тему или тип ВКР?",
+     a:"<p>Тематику подаём до <b>31 января</b> через my.itmo. При объективных причинах тему и тип можно скорректировать <b>до 15 февраля</b> — обратитесь к секретарю ГЭК. На аудите №2 вас будут оценивать уже по критериям нового типа ВКР.</p>"},
+    {q:"Какие оценки выставляются за аудиты?",
+     a:"<p><b>Осень 2026:</b> оценка за проектный семинар №1 от комиссии и за проектную работу №1 от руководителя ВКР.</p><p><b>Весна 2027:</b> оценка за проектный семинар — среднее арифметическое оценок за семинары №2 и №3; за проектную работу — среднее арифметическое оценок за тексты №2 и №3. За преддипломную практику учитываются выступление на предварительной защите и прикрепление текста ВКР в my.itmo.</p><p>Оценки за проектную работу отображаются в ведомости; результаты семинаров и сводные оценки публикуются в таблицах после подсчёта.</p>"},
+    {q:"Когда и где защита ВКР?",
+     a:"<p>Защита ГИА — <b>июнь 2027</b>, очно в Санкт-Петербурге. Перед этим: загрузка ВКР в my.itmo (начало мая), антиплагиат и нормоконтроль, при необходимости — доработка, затем предварительная защита. За предзащиту ставится оценка за преддипломную практику.</p>"},
+    {q:"Где взять шаблон оформления текста ВКР?",
+     a:"<p>Официальные документы размещены на <a href=\"https://student.itmo.ru/ru/education/studying/final_examination\" target=\"_blank\" rel=\"noopener\">странице «Защита ВКР»</a>: <a href=\"https://edu.itmo.ru/files/940\" target=\"_blank\" rel=\"noopener\">Положение о ВКР</a> и <a href=\"https://edu.itmo.ru/files/945\" target=\"_blank\" rel=\"noopener\">Требования к ВКР</a>. Для ВКР в форме научной статьи — отдельный <a href=\"https://edu.itmo.ru/files/944\" target=\"_blank\" rel=\"noopener\">регламент сопровождения и защиты</a>.</p>"}
+  ];
+
+  var faqList = document.getElementById("faqList");
+  FAQ.forEach(function(item, i){
+    var det = document.createElement("details");
+    var sum = document.createElement("summary");
+    var num = document.createElement("span"); num.className = "num"; num.textContent = String(i+1).padStart(2,"0");
+    var q = document.createElement("span"); q.textContent = item.q;
+    var plus = document.createElement("span"); plus.className = "plus"; plus.setAttribute("aria-hidden","true");
+    sum.appendChild(num); sum.appendChild(q); sum.appendChild(plus);
+    var ans = document.createElement("div"); ans.className = "answer"; ans.innerHTML = item.a;
+    det.appendChild(sum); det.appendChild(ans);
+    faqList.appendChild(det);
+  });
+})();
+</script>
+</body>
+</html>
